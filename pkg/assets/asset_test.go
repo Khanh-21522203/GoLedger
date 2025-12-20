@@ -1,11 +1,10 @@
 package assets_test
 
 import (
+	"GoLedger/pkg/assets"
 	"testing"
 
 	"github.com/stretchr/testify/require"
-
-	"github.com/formancehq/ledger/pkg/assets"
 )
 
 func TestValidAssets(t *testing.T) {
