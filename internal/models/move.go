@@ -9,6 +9,8 @@ import (
 	"github.com/uptrace/bun"
 )
 
+// Move represents a single posting move within a transaction.
+// It tracks the flow of assets between accounts and stores the resulting volumes.
 type Move struct {
 	bun.BaseModel `bun:"table:moves"`
 
@@ -23,6 +25,7 @@ type Move struct {
 	PostCommitEffectiveVolumes *Volumes            `bun:"post_commit_effective_volumes,type:jsonb,scanonly"`
 }
 
+// Moves is a slice of Move pointers used for batch processing and volume computation.
 type Moves []*Move
 
 func (m Moves) ComputePostCommitEffectiveVolumes() PostCommitVolumes {

@@ -9,10 +9,13 @@ import (
 	"github.com/uptrace/bun"
 )
 
+// Transactions is a wrapper for a list of TransactionData used in API responses.
 type Transactions struct {
 	Transactions []TransactionData `json:"transactions"`
 }
 
+// TransactionData represents the user-facing transaction data without computed fields.
+// This is the structure used in requests and responses to/from clients.
 type TransactionData struct {
 	Postings  Postings          `json:"postings" bun:"postings,type:jsonb"`
 	Metadata  metadata.Metadata `json:"metadata" bun:"metadata,type:jsonb,default:'{}'"`

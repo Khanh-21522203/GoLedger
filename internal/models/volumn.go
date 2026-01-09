@@ -5,6 +5,8 @@ import (
 	"math/big"
 )
 
+// Volumes represents the input and output amounts for a specific account/asset pair.
+// Input is the total amount received, Output is the total amount sent.
 type Volumes struct {
 	Input  *big.Int `json:"input"`
 	Output *big.Int `json:"output"`
@@ -42,6 +44,7 @@ func (v Volumes) Balance() *big.Int {
 	return new(big.Int).Sub(v.Input, v.Output)
 }
 
+// VolumesWithBalance extends Volumes by including the computed balance (Input - Output).
 type VolumesWithBalance struct {
 	Input   *big.Int `json:"input" bun:"input"`
 	Output  *big.Int `json:"output" bun:"output"`

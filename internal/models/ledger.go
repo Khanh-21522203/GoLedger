@@ -1,7 +1,6 @@
 package models
 
 import (
-	"GoLedger/internal"
 	"GoLedger/pkg/features"
 	"fmt"
 	"regexp"
@@ -48,13 +47,13 @@ func New(name string, configuration Configuration) (*Ledger, error) {
 	}
 
 	if !ledgerNameFormat.MatchString(name) {
-		return nil, internal.NewErrInvalidLedgerName(name, fmt.Errorf("name must match format '%s'", ledgerNameFormat.String()))
+		return nil, NewErrInvalidLedgerName(name, fmt.Errorf("name must match format '%s'", ledgerNameFormat.String()))
 	}
 	if slices.Contains(reservedLedgerName, name) {
-		return nil, internal.NewErrInvalidLedgerName(name, fmt.Errorf("name '%s' is reserved", name))
+		return nil, NewErrInvalidLedgerName(name, fmt.Errorf("name '%s' is reserved", name))
 	}
 	if !bucketNameFormat.MatchString(configuration.Bucket) {
-		return nil, internal.NewErrInvalidBucketName(configuration.Bucket, fmt.Errorf("name must match format '%s'", bucketNameFormat.String()))
+		return nil, NewErrInvalidBucketName(configuration.Bucket, fmt.Errorf("name must match format '%s'", bucketNameFormat.String()))
 	}
 
 	return &Ledger{

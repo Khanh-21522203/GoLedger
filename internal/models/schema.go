@@ -1,17 +1,18 @@
 package models
 
 import (
-	"GoLedger/internal"
 	"errors"
 	"time"
 
 	"github.com/uptrace/bun"
 )
 
+// SchemaData contains the chart of accounts configuration for a ledger.
 type SchemaData struct {
 	Chart ChartOfAccounts `json:"chart" bun:"chart"`
 }
 
+// Schema represents a versioned chart of accounts configuration stored in the database.
 type Schema struct {
 	bun.BaseModel `bun:"table:schemas,alias:schemas"`
 	SchemaData
@@ -22,7 +23,7 @@ type Schema struct {
 
 func NewSchema(version string, data SchemaData) (Schema, error) {
 	if data.Chart == nil {
-		return Schema{}, internal.ErrInvalidSchema{
+		return Schema{}, ErrInvalidSchema{
 			Err: errors.New("missing chart of accounts"),
 		}
 	}

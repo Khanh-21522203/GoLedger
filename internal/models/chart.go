@@ -1,7 +1,6 @@
 package models
 
 import (
-	"GoLedger/internal"
 	"fmt"
 	"regexp"
 	"strings"
@@ -36,20 +35,28 @@ import (
 // - assets:abc (doesn't match pattern)
 // - assets:bank:extra (bank is leaf)
 
+// ChartAccountMetadata contains metadata configuration for a chart account.
+// The Default field can specify a default value for metadata keys.
 type ChartAccountMetadata struct {
 	Default *string `json:"default,omitempty"`
 }
 
+// ChartAccount represents a leaf node in the chart of accounts hierarchy.
+// It contains metadata that can be associated with accounts matching this schema.
 type ChartAccount struct {
 	Metadata map[string]ChartAccountMetadata
 }
 
+// ChartSegment represents a segment in the chart of accounts hierarchy.
+// It can contain either fixed sub-segments, a variable segment, or be a leaf account.
 type ChartSegment struct {
 	VariableSegment *ChartVariableSegment
 	FixedSegments   map[string]ChartSegment
 	Account         *ChartAccount
 }
 
+// ChartVariableSegment represents a dynamic segment that accepts values matching a pattern.
+// This allows for flexible account addressing (e.g., customer IDs, transaction IDs).
 type ChartVariableSegment struct {
 	ChartSegment
 
@@ -57,6 +64,9 @@ type ChartVariableSegment struct {
 	Label   string
 }
 
+// ChartOfAccounts is the root of the chart of accounts structure.
+// It defines the valid account hierarchy and validation rules for the ledger.
+// Keys are segment names (e.g., "assets", "liabilities").
 type ChartOfAccounts map[string]ChartSegment
 
 const PROPERTY_PREFIX = "."
@@ -100,7 +110,7 @@ func findAccountSchema(path []string, fixedSegments map[string]ChartSegment, var
 			return segment.Account, nil
 		}
 
-		return nil, internal.ErrInvalidAccount{
+		return nil, ErrInvalidAccount{
 			Path:            path,
 			Segment:         nextSegment,
 			PatternMismatch: false,
@@ -123,7 +133,7 @@ func findAccountSchema(path []string, fixedSegments map[string]ChartSegment, var
 				return variableSegment.Account, nil
 			}
 
-			return nil, internal.ErrInvalidAccount{
+			return nil, ErrInvalidAccount{
 				Path:            path,
 				Segment:         nextSegment,
 				PatternMismatch: false,
@@ -131,7 +141,7 @@ func findAccountSchema(path []string, fixedSegments map[string]ChartSegment, var
 			}
 		}
 	}
-	return nil, internal.ErrInvalidAccount{
+	return nil, ErrInvalidAccount{
 		Path:            path,
 		Segment:         nextSegment,
 		PatternMismatch: variableSegment != nil,

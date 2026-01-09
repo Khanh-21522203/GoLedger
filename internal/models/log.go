@@ -20,6 +20,7 @@ const (
 	InsertedSchemaLogType                     // "INSERTED_SCHEMA"
 )
 
+// LogType represents the type of log entry (SET_METADATA, NEW_TRANSACTION, etc.)
 type LogType int16
 
 // Log represents atomic actions made on the ledger.
@@ -49,40 +50,52 @@ func (l Log) ValidateWithSchema(schema Schema) error {
 	return l.Data.ValidateWithSchema(schema)
 }
 
+// LogPayload is an interface for all types of log data payloads.
+// Each log entry contains one of these payloads describing the action performed.
 type LogPayload interface {
 	Type() LogType
 	NeedsSchema() bool
 	ValidateWithSchema(schema Schema) error
 }
 
+// Memento is an interface for types that can provide a memento/snapshot
+// of their state for persistence or restoration purposes.
 type Memento interface {
 	GetMemento() any
 }
 
+// AccountMetadata maps account addresses to their associated metadata.
 type AccountMetadata map[string]metadata.Metadata
 
+// CreatedTransaction contains the transaction and account metadata
+// resulting from a new transaction being created.
 type CreatedTransaction struct {
 	Transaction     Transaction     `json:"transaction"`
 	AccountMetadata AccountMetadata `json:"accountMetadata"`
 }
 
+// SavedMetadata represents a metadata save operation on a target entity.
 type SavedMetadata struct {
 	TargetType string            `json:"targetType"`
 	TargetID   any               `json:"targetId"`
 	Metadata   metadata.Metadata `json:"metadata"`
 }
 
+// DeletedMetadata represents a metadata deletion operation on a target entity.
 type DeletedMetadata struct {
 	TargetType string `json:"targetType"`
 	TargetID   any    `json:"targetId"`
 	Key        string `json:"key"`
 }
 
+// RevertedTransaction contains both the original transaction that was reverted
+// and the reversal transaction that was created.
 type RevertedTransaction struct {
 	RevertedTransaction Transaction `json:"revertedTransaction"`
 	RevertTransaction   Transaction `json:"transaction"`
 }
 
+// InsertedSchema represents a schema insertion operation.
 type InsertedSchema struct {
 	Schema Schema `json:"schema"`
 }

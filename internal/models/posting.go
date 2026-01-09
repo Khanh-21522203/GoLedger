@@ -8,6 +8,8 @@ import (
 	"math/big"
 )
 
+// Posting represents a single transfer of assets from a source to a destination account.
+// It is the atomic unit of a double-entry transaction.
 type Posting struct {
 	Source      string   `json:"source"`
 	Destination string   `json:"destination"`
@@ -24,6 +26,8 @@ func NewPosting(source string, destination string, asset string, amount *big.Int
 	}
 }
 
+// Postings is a slice of Posting that represents a complete transaction
+// (all postings must balance to zero for a valid transaction).
 type Postings []Posting
 
 func (p Postings) Validate() (int, error) {

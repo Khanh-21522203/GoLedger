@@ -9,6 +9,8 @@ import (
 	"github.com/formancehq/go-libs/v3/time"
 )
 
+// Account represents a ledger account that holds balances and metadata.
+// Each account has a unique address and can store arbitrary metadata.
 type Account struct {
 	bun.BaseModel `bun:"table:accounts"`
 
@@ -22,6 +24,8 @@ func (a Account) GetAddress() string {
 	return a.Address
 }
 
+// AccountsVolumes represents the aggregated input and output volumes
+// for a specific account and asset pair.
 type AccountsVolumes struct {
 	bun.BaseModel `bun:"accounts_volumes"`
 
